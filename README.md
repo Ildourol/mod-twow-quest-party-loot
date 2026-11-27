@@ -1,7 +1,5 @@
 # Quest Party Loot
 
-![Fantasy adventurers and equipment around a campfire](readme-cover.png)
-
 Shares eligible quest drops with nearby party members who still need them. Optional direct-drop boosts and personal loot are disabled by default. Items at or above the group loot threshold continue to follow the applicable group loot rules.
 
 ## Install

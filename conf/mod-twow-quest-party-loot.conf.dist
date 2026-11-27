@@ -1,0 +1,119 @@
+# Turtle WoW Quest Party Loot
+# Boolean settings use 1 for enabled and 0 for disabled.
+
+[ModuleConf]
+
+# Party loot master switch and player messages.
+# Master switch for party loot features, including sharing, corpse copies,
+# forced drops, personal loot, and the login notice. QuestCatchup has its own switch.
+QuestParty.Enable = 1
+
+# Show the module's login notice to players with a client. 0 hides it.
+QuestParty.Message = 0
+
+# Send a chat notice to players who receive items through automatic sharing.
+# This setting controls the notice only.
+QuestParty.Announce = 1
+
+# Write extra party loot diagnostics to the server log, including sharing
+# and forced-drop events. 0 keeps these messages off.
+QuestParty.Debug = 0
+
+# Eligibility. Distance is in yards. Zero allows any distance in the same map instance.
+# Maximum sharing distance from the looter, in yards. Range 0 to 250.
+# For forced drops, distance is measured from the source when available.
+# The core's group reward distance still applies to forced-drop eligibility.
+QuestParty.Distance = 100
+
+# Allow the party loot features to apply to raid groups as well as parties.
+# Set to 0 to exclude raid groups. This does not control quest catch-up.
+QuestParty.IncludeRaid = 1
+
+# Require living recipients for automatic sharing and living quest holders
+# for forced-drop eligibility. Corpse loot still uses the core's own access rules.
+QuestParty.RequireAlive = 1
+
+# Sharing. Relaxing the item filters can multiply valuable trade goods.
+# Automatically grant copies of an eligible looted item to nearby group
+# members who still need it for a quest and have inventory space.
+QuestParty.ShareQuestItems = 1
+
+# Restrict sharing to quest-class or quest-bound items. With 0, other
+# items can qualify if a recipient needs them and the other filters allow them.
+QuestParty.OnlyQuestItems = 1
+
+# Allow sharing items with a positive vendor sell price. The quest
+# and item-type filters still apply. Set to 0 to exclude those items.
+QuestParty.AllowSellableItems = 0
+
+# Skip automatic sharing when the source already offers personal copies,
+# including native party loot and copies created by this module.
+QuestParty.SkipCoreQuestItems = 1
+# Keep normal-quality quest drops independently lootable on the source corpse.
+# Give eligible group members their own lootable copy of normal-quality
+# quest drops on the creature corpse. Each member loots the corpse directly.
+QuestParty.CorpseQuestCopies = 1
+
+# Allow automatic sharing from standard game-object loot such as chests.
+# Fishing loot is excluded.
+QuestParty.AllowGameObjectLoot = 1
+
+# Allow automatic sharing from items opened in inventory, such as lockboxes.
+# Disenchanting is excluded.
+QuestParty.AllowItemLoot = 0
+
+# Maximum units of an item granted to each recipient per loot event.
+# Range 1 to 100. The looted count and each recipient's quest need also cap the grant.
+QuestParty.MaxSharedPerLoot = 10
+
+# Optional changes to creature loot. Chance is a percentage.
+# Boost eligible direct, ungrouped creature quest drops when the loot owner
+# or an eligible group member still needs the item. Grouped and referenced
+# loot rows follow their native rolls.
+QuestParty.ForceQuestDrop = 0
+
+# Target drop chance from 0 to 100 when ForceQuestDrop is enabled.
+# For example, 50 raises eligible lower chances toward 50%, and 100 makes
+# a qualifying drop guaranteed. A higher native chance is preserved.
+QuestParty.ForceQuestDropChance = 100
+
+# Give eligible recipients their own copies of qualifying creature corpse
+# loot. Under group loot, need-before-greed, and master loot, items at or
+# above the group's threshold keep native distribution.
+QuestParty.PersonalLoot = 0
+
+# Highest item quality eligible for personal loot, inclusive. 0 is poor,
+# 1 common, 2 uncommon, 3 rare, 4 epic, 5 legendary, and 6 artifact.
+# The setting accepts 0 to 7. The core's highest defined quality is 6.
+QuestParty.PersonalLoot.MaxQuality = 2
+
+# Limit personal loot to maps outside dungeons and raids. Set to 0 to
+# allow personal loot inside them as well.
+QuestParty.PersonalLoot.WorldOnly = 1
+
+# Require a group for personal loot. Set to 0 to allow eligible solo
+# corpse loot to use the personal-loot rules too.
+QuestParty.PersonalLoot.RequireGroup = 1
+
+# Quest history and active quest synchronization.
+# Enable the .qc, .qcatchup, and .qsync commands. This switch works
+# independently of QuestParty.Enable.
+QuestCatchup.Enabled = 1
+
+# Preview eligible quest actions without changing quest state. Set to 0
+# for live sync. .qsync dryrunoverride or .qsync doveride applies one live
+# sync while leaving this setting in place. Normal permissions still apply.
+QuestCatchup.DryRun = 1
+
+# Write catch-up activity and summaries to the server log, including
+# quest acceptances, completions, and repairs.
+QuestCatchup.LogCompleted = 1
+
+# Allow catch-up to repair incomplete objective records on eligible quests
+# already marked as rewarded. The original reward state is preserved.
+QuestCatchup.RepairBrokenQuests = 1
+
+# Grant normal quest rewards for newly completed quests during live sync
+# when native reward checks pass. With 0, catch-up records completion
+# without granting rewards. Repairs never grant a second reward.
+QuestCatchup.RewardsEnabled = 0

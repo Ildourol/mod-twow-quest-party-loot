@@ -1,12 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-void AddQuestPartySharingScripts();
+namespace QuestPartyLoot
+{
+    namespace Config
+    {
+        void AddConfigScripts();
+    }
+
+    namespace Prd
+    {
+        void AddPrdScripts();
+    }
+}
+
 void AddQuestPartyLootGenerationScripts();
-void AddQuestPartyCatchupScripts();
+void AddQuestPartyLootCommandScripts();
 
 void Addmod_twow_quest_party_lootScripts()
 {
-    AddQuestPartySharingScripts();
+    QuestPartyLoot::Config::AddConfigScripts();
+    QuestPartyLoot::Prd::AddPrdScripts();
     AddQuestPartyLootGenerationScripts();
-    AddQuestPartyCatchupScripts();
+    AddQuestPartyLootCommandScripts();
 }

@@ -370,7 +370,7 @@ namespace QuestPartyLoot::Prd
 
         if (IsLogging())
         {
-            sLog.out(LOG_LOOTS,
+            sLog.Out(LOG_LOOTS, LOG_LVL_BASIC,
                 "Quest roll: %s, item %u from %u, table %.2f%%, rolled at %.2f%% (PRD %s, missed %.1f, fails %u%s): %s",
                 looter->GetName(), itemId, targetEntry, baseChance, out.effectiveChance,
                 prdState, out.missedBefore, out.failsBefore, pityTag, resultStr);

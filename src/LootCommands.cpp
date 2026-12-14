@@ -274,13 +274,11 @@ namespace
 
         std::vector<ChatCommand> GetCommands() const override
         {
-            static ChatCommand commandTable[] =
-            {
-                { "lootluck", SEC_DEVELOPER, true, nullptr, "Syntax: .lootluck [on | off | log on | log off | stats | missed [playerName] <itemId> | reset [playerName]]", nullptr, 0, "", 0, &HandleLootLuckCommand },
-                { "qpl",      SEC_DEVELOPER, true, nullptr, "Syntax: .qpl [status | reload]",                                                                                  nullptr, 0, "", 0, &HandleQplCommand },
-            };
-
-            return { commandTable[0], commandTable[1] };
+            ChatCommand lootLuck("lootluck", SEC_DEVELOPER, true, nullptr, "Syntax: .lootluck [on | off | log on | log off | stats | missed [playerName] <itemId> | reset [playerName]]", nullptr);
+            lootLuck.ModuleHandler = &HandleLootLuckCommand;
+            ChatCommand qpl("qpl", SEC_DEVELOPER, true, nullptr, "Syntax: .qpl [status | reload]", nullptr);
+            qpl.ModuleHandler = &HandleQplCommand;
+            return { lootLuck, qpl };
         }
     };
 } // namespace

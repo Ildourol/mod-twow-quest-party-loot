@@ -265,7 +265,7 @@ namespace
         if (!qInfo)
             return false;
 
-        if (!cfg.allowCrossFactionQuestStarters && !qInfo->SatisfiesRaceRequirements(looter->GetRaceMask()))
+        if (!cfg.allowCrossFactionQuestStarters && qInfo->GetRequiredRaces() != 0 && (qInfo->GetRequiredRaces() & looter->GetRaceMask()) == 0)
             return false;
 
         if (qInfo->GetRequiredClasses() != 0 && (qInfo->GetRequiredClasses() & looter->GetClassMask()) == 0)
@@ -278,7 +278,7 @@ namespace
             {
                 outBypassedTeamCondition = true;
             }
-            else if (!sObjectMgr.IsConditionSatisfied(li.conditionId, looter, looter->GetMap(),
+            else if (!IsConditionSatisfied(li.conditionId, looter, looter->GetMap(),
                 loot.GetLootTarget(), CONDITION_FROM_LOOT))
             {
                 return false;
@@ -361,7 +361,7 @@ namespace
 
             if (isObjectiveNeed)
             {
-                if (li.conditionId != 0 && !sObjectMgr.IsConditionSatisfied(li.conditionId, looter, looter->GetMap(),
+                if (li.conditionId != 0 && !IsConditionSatisfied(li.conditionId, looter, looter->GetMap(),
                     ctx.loot.GetLootTarget(), CONDITION_FROM_LOOT))
                 {
                     isObjectiveNeed = false;

@@ -36,3 +36,7 @@ Minimal, non-intrusive Turtle WoW (`tortoise-wow`) module providing ComfyCraft-s
 
 - ComfyCraft (`LootLuck` and per-player quest drop mechanics)
 - See [LICENSE](LICENSE) (AGPL-3.0).
+
+## Database Setup (VMaNGOS)
+
+`Database.AutoUpdate.Enabled = 1` in `mangosd.conf` does **not** auto-import this module's SQL files. Import `data/sql/character/*.sql` into your `characters` database manually before starting `mangosd`.

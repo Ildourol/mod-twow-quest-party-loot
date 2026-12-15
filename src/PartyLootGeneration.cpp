@@ -26,6 +26,7 @@
 #include "Spells/SpellAuraDefines.h"
 #include "Spells/SpellAuras.h"
 #include "Util.h"
+#include "Utilities/Random.h"
 #include "World.h"
 
 #include <algorithm>

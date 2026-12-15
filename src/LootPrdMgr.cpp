@@ -7,6 +7,7 @@
 #include "Objects/Player.h"
 #include "ScriptObjects.h"
 #include "Util.h"
+#include "Utilities/Random.h"
 
 #include <algorithm>
 #include <atomic>

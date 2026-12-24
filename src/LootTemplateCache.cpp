@@ -38,7 +38,7 @@ namespace
             uint8  const group               = fields[3].GetUInt8();
             int32  const mincountOrRef       = fields[4].GetInt32();
             uint32 const maxcount            = fields[5].GetUInt32();
-            uint16 const conditionId         = fields[6].GetUInt16();
+            uint32 const conditionId         = fields[6].GetUInt32();
 
             if (maxcount > std::numeric_limits<uint8>::max())
                 continue;

@@ -98,7 +98,7 @@ namespace
         return cfg.dropRateWorld;
     }
 
-    bool IsPureTeamCondition(uint16 conditionId, ConditionEntry const*& outCond)
+    bool IsPureTeamCondition(uint32 conditionId, ConditionEntry const*& outCond)
     {
         outCond = conditionId ? sConditionStorage.LookupEntry<ConditionEntry>(conditionId) : nullptr;
         if (!outCond)
